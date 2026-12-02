@@ -1,7 +1,11 @@
 <div align="center">
-  <img src="assets/logo.png" alt="Логотип Slirql" width="128" height="128" />
+  <img src="assets/logo.png" alt="Slirql Logo" width="128" height="128" />
   <h1>Slirql</h1>
-  <p><strong>Лёгкий и быстрый двухуровневый скрыватель значков строки меню для macOS 27+ (Golden Gate).</strong></p>
+  <p><strong>Lightweight, fast, two-tier menu bar icon hider for macOS 27+ (Golden Gate).</strong></p>
+
+  <p>
+    🇺🇸 English | <a href="README.ru.md">🇷🇺 Русский</a>
+  </p>
 
   <p>
     <img src="https://img.shields.io/badge/macOS-27.0%2B%20(Golden%20Gate)-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 27.0+" />
@@ -14,68 +18,69 @@
 
 ---
 
-## Зачем нужен Slirql?
+## Why Slirql?
 
-Строка меню на macOS быстро превращается в свалку значков, а с выходом **macOS 27 (Golden Gate)** ситуация усугубилась: Apple полностью переписала архитектуру строки меню, объединив значки из отдельных окон в единый слой WindowServer.
+The macOS menu bar gets cluttered fast, and **macOS 27 (Golden Gate)** made legacy tools break: Apple completely rewrote the menu bar architecture, merging individual status-item windows into a single WindowServer layer.
 
-Из-за этого привычные менеджеры строки меню, рассчитанные на старый механизм (`CGWindowListCopyWindowInfo` и манипуляцию отдельными окнами), **перестали работать или начали сбоить**:
-- **Ice** — зависает на бесконечном «Loading menu bar items...» и не может скрыть иконки.
-- **Hidden Bar** (особенно версия из Mac App Store и старые сборки) — переключатель щёлкает, но сами значки остаются видимыми.
-- **Bartender 6** и более ранние версии — выдают ошибки доступа и несовместимы с новой вёрсткой (а переход на новую версию требует платного апгрейда).
+Because of this shift, older menu bar managers built around `CGWindowListCopyWindowInfo` and per-window manipulation **stopped working or became unreliable**:
+- **Ice** — gets stuck on an endless *"Loading menu bar items..."* state and cannot hide items.
+- **Hidden Bar** (especially the Mac App Store and older builds) — the toggle animates, yet icons remain visible.
+- **Bartender 6** and earlier releases — throw permission errors and are incompatible with the new layout (requiring a paid upgrade).
 
-**Slirql** создан специально для новой архитектуры **macOS 27+** и работает **корректно и стабильно**:
-- вместо устаревших трюков с отдельными окнами использует нативную интеграцию с **`MenuBarClientCore`** в macOS 27+;
-- определяет расположение значков напрямую по координатам Accessibility без постоянного опроса в фоне и без мерцания иконок;
-- предлагает **двухуровневую систему скрытия**, замаскированную под аккуратные пиктограммы **птичьих лапок** (`NSImage` template — автоматически подстраиваются под светлую и тёмную тему), и написан на чистом **Swift + AppKit** без сторонних зависимостей.
+**Slirql** is built natively for the **macOS 27+** architecture and works **reliably out of the box**:
+- uses native integration with **`MenuBarClientCore`** on macOS 27+ instead of legacy window-list hacks;
+- reads item positions directly via Accessibility coordinates with zero background polling and zero icon flicker;
+- introduces a **two-tier hiding system** disguised as subtle **bird-footprint** status icons (supporting both system monochrome and signature canary gradient), written in pure **Swift + AppKit** with zero third-party dependencies.
 
 ---
 
-## Как это работает
+## How It Works
 
-Slirql делит строку меню на три зоны с помощью двух переключателей-лапок (**Primary** и **Secondary**):
+Slirql splits your menu bar into three zones using two bird-footprint toggles (**Primary** and **Secondary**):
 
 <div align="center">
-  <img src="assets/menubar-preview.png" alt="Три состояния строки меню в Slirql" width="760" />
+  <img src="assets/menubar-preview.png" alt="Three menu bar states in Slirql" width="760" />
 </div>
 
-1. **Свёрнуто (Collapsed)** — видны только значки **Always Visible** и основная лапка **Primary** (смотрит влево). Вторая лапка (**Secondary**) в этом состоянии занимает ровно **0 px**.
-2. **Открыт 1-й уровень (Tier 1 Expanded)** — клик по основной лапке показывает обычные скрытые значки (**Hidden**) и вторую лапку **Secondary**.
-3. **Открыт 2-й уровень (Tier 2 Expanded)** — клик по второй лапке раскрывает редко используемые значки (**Deep Hidden**).
+1. **Collapsed** — only **Always Visible** items and the **Primary** footprint (pointing left) are shown. The **Secondary** footprint takes exactly **0 px** in this state.
+2. **Tier 1 Expanded** — clicking the Primary footprint reveals regular **Hidden** items alongside the **Secondary** footprint.
+3. **Tier 2 Expanded** — clicking the Secondary footprint reveals rarely used **Deep Hidden** items.
 
 ---
 
-## Возможности
+## Features
 
-| Функция | Описание |
+| Feature | Description |
 | :--- | :--- |
-| **Два уровня скрытия** | Отделяйте повседневные скрытые утилиты (Tier 1) от совсем редких значков (Tier 2). |
-| **0 px для второй лапки** | Когда 1-й уровень свёрнут, вторая лапка полностью исчезает и не тратит место в строке меню. |
-| **Сортировка через `⌘`-Drag** | Зажмите `⌘` и перетащите любой значок или лапку на нужное место — зоны определяются автоматически по экранным координатам без ручных списков. |
-| **Таймер автоскрытия** | Автоматически сворачивает строку меню через заданную паузу (`Never`, `3s`, `5s`, `10s`, `15s`, `30s`) после ухода курсора. |
-| **Восстановление после сна** | Корректно пересчитывает и восстанавливает видимость значков после выхода из сна или смены экранов. |
-| **Ноль зависимостей** | Чистый Swift Package Manager (`SlirqlCore` + `SlirqlApp`), без Electron и сторонних библиотек. |
+| **Two-tier hiding** | Separate everyday hidden utilities (Tier 1) from rarely used icons (Tier 2). |
+| **0 px secondary footprint** | When Tier 1 is collapsed, the Secondary toggle disappears completely and consumes zero space. |
+| **`⌘`-Drag reordering** | Hold `⌘` and drag any icon or footprint to rearrange — zones are detected automatically by screen coordinates without manual lists. |
+| **Auto-Hide timer** | Automatically collapses the menu bar after a configurable delay (`Never`, `3s`, `5s`, `10s`, `15s`, `30s`) once the cursor moves away. |
+| **Icon Color styles** | Choose between `System (Monochrome)` (adaptive macOS template) and `Signature Canary` (vibrant canary gradient). |
+| **Wake & display recovery** | Accurately recalculates and restores item visibility after sleep or display changes. |
+| **Zero dependencies** | Pure Swift Package Manager (`SlirqlCore` + `SlirqlApp`), no Electron and no external libraries. |
 
 ---
 
-## Требования
+## Requirements
 
-- **macOS 27.0+** (*Golden Gate*) на **Apple Silicon** (`arm64`)
-- **Xcode / Swift 5.9+** (для сборки из исходников)
-- **Доступ к Универсальному доступу (Accessibility)** — запрашивается при первом запуске для чтения координат значков в строке меню
+- **macOS 27.0+** (*Golden Gate*) on **Apple Silicon** (`arm64`)
+- **Xcode / Swift 5.9+** (when building from source)
+- **Accessibility permission** — requested on first launch to read menu bar item coordinates
 
 ---
 
-## Установка
+## Installation
 
-### Готовый установщик (`.dmg`)
+### Prebuilt Installer (`.dmg`)
 
-Скачайте последний релиз **`Slirql-x.x.x.dmg`** со страницы [**Releases**](https://github.com/alexratbor/Slirql/releases/latest), откройте образ и перетащите **Slirql.app** в папку **Applications**.
+Download the latest **`Slirql-x.x.x.dmg`** from the [**Releases**](https://github.com/alexratbor/Slirql/releases/latest) page, open the disk image, and drag **Slirql.app** into **Applications**.
 
-> При первом запуске приложение может запросить разрешение в *Системных настройках → Конфиденциальность и безопасность → Универсальный доступ* (Accessibility).
+> On first launch, macOS may prompt you to grant permission in *System Settings → Privacy & Security → Accessibility*.
 
-### Сборка из исходников
+### Build from Source
 
-Склонируйте репозиторий и запустите скрипт сборки:
+Clone the repository and run the build script:
 
 ```bash
 git clone https://github.com/alexratbor/Slirql.git
@@ -83,45 +88,47 @@ cd Slirql
 ./scripts/build.sh
 ```
 
-Скрипт `scripts/build.sh`:
-1. Соберёт релизный бинарник (`swift build -c release`).
-2. Упакует `build/Slirql.app` с `Resources/Info.plist` и канареечной иконкой `Resources/AppIcon.icns`.
-3. Подпишет бандл стабильной локальной подписью (ad-hoc designated requirement).
-4. Установит приложение в `/Applications/Slirql.app` и сразу запустит его.
+`scripts/build.sh` will:
+1. Compile the release binary (`swift build -c release`).
+2. Package `build/Slirql.app` with `Resources/Info.plist` and the canary `Resources/AppIcon.icns`.
+3. Sign the bundle with a stable ad-hoc designated requirement.
+4. Install the app into `/Applications/Slirql.app` and launch it.
 
 ---
 
-## Управление
+## Controls
 
-- **Левый клик по основной лапке** — открыть/скрыть значки 1-го уровня.
-- **Левый клик по второй лапке** (появляется при открытом 1-м уровне) — открыть/скрыть значки 2-го уровня.
-- **`⌘` + перетаскивание** — распределите любые иконки между зонами **Always Visible**, **Hidden (Tier 1)** и **Deep Hidden (Tier 2)**.
-- **Правый клик по любой лапке** открывает меню настроек:
+- **Left-click Primary footprint** — expand/collapse Tier 1 hidden icons.
+- **Left-click Secondary footprint** (visible when Tier 1 is expanded) — expand/collapse Tier 2 deep-hidden icons.
+- **`⌘` + drag** — move any menu bar icon between **Always Visible**, **Hidden (Tier 1)**, and **Deep Hidden (Tier 2)**.
+- **Right-click either footprint** to open settings:
   - **Auto-Hide** (`Never`, `3s`, `5s`, `10s`, `15s`, `30s`)
-  - **Icon Color** — выбор цвета пиктограммы: `System (Monochrome)` (системный адаптивный) или `Signature Canary` (фирменный канареечный градиент)
+  - **Icon Color** — `System (Monochrome)` or `Signature Canary`
   - **Launch at Login** (`SMAppService`)
-  - **Reset Zones (Show All)** — мгновенно показать все скрытые значки
-  - **About Slirql** и **Quit**
+  - **Reset Zones (Show All)** — immediately reveal all hidden icons
+  - **About Slirql** and **Quit**
 
 ---
 
-## Архитектура
+## Architecture
 
 ```text
 Slirql/
 ├── Sources/
-│   ├── SlirqlCore/       # ZoneManager (координаты), AXScanner, MenuBarAgentBridge
-│   └── SlirqlApp/        # AppKit-интерфейс, StatusIcon (птичьи лапки), AppDelegate
+│   ├── SlirqlCore/          # ZoneManager (coordinates), AXScanner, MenuBarAgentBridge
+│   └── SlirqlApp/           # AppKit UI, StatusIcon (bird footprints), AppDelegate
 ├── Tests/
-│   └── SlirqlCoreTests/  # Юнит-тесты классификации и пересчёта зон
-├── Resources/            # Info.plist и канареечный AppIcon.icns
-├── scripts/build.sh      # Релизная сборка, подпись и установка в /Applications
-└── assets/               # Иллюстрации для README
+│   └── SlirqlCoreTests/     # Unit tests for zone classification and recalculation
+├── Resources/               # Info.plist and canary AppIcon.icns
+├── scripts/
+│   ├── build.sh             # Release build, codesign, and /Applications install
+│   └── package_dmg.sh       # Creates distributable Slirql-x.x.x.dmg
+└── assets/                  # README illustrations
 ```
 
 ---
 
-## Запуск тестов
+## Running Tests
 
 ```bash
 swift test
@@ -129,7 +136,7 @@ swift test
 
 ---
 
-## Автор и лицензия
+## Author & License
 
-Автор: **Alex Ratbor**  
-Лицензия: [MIT](LICENSE)
+Author: **Alex Ratbor**  
+License: [MIT](LICENSE)
