@@ -1,0 +1,13 @@
+.build/
+.DS_Store
+*.xcodeproj
+build/
+backups/
+DerivedData/
+
+# Internal agent & workflow notes
+AGENTS.md
+docs/PROJECT.md
+docs/DECISIONS.md
+docs/PROGRESS.md
+docs/HANDOFF.md
