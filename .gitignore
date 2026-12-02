@@ -4,6 +4,7 @@
 build/
 backups/
 DerivedData/
+*.dmg
 
 # Internal agent & workflow notes
 AGENTS.md
