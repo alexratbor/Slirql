@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/macOS-27.0%2B%20(Golden%20Gate)-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 27.0+" />
     <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-blue?style=flat-square" alt="Apple Silicon" />
     <img src="https://img.shields.io/badge/Swift-5.9%2B%20%7C%20AppKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift & AppKit" />
-    <img src="https://img.shields.io/badge/Version-0.2.0-FFCC00?style=flat-square" alt="Version 0.2.0" />
+    <img src="https://img.shields.io/badge/Version-0.2.1-FFCC00?style=flat-square" alt="Version 0.2.1" />
     <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   </p>
 </div>
@@ -76,7 +76,14 @@ Slirql разделяет строку меню на три зоны с помо
 
 Скачайте актуальный образ **`Slirql-x.x.x.dmg`** со страницы [**Releases**](https://github.com/alexratbor/Slirql/releases/latest), откройте его и перетащите **Slirql.app** в папку **«Программы» (Applications)**.
 
-> При первом запуске приложение может запросить разрешение в *Системных настройках → Конфиденциальность и безопасность → Универсальный доступ* (Accessibility).
+> **Первый запуск и Gatekeeper:**  
+> Поскольку релиз подписан локальной подписью (без платного сертификата Apple Developer ID и нотаризации), при первом открытии macOS может показать предупреждение Gatekeeper. Чтобы разрешить запуск:
+> 1. Попробуйте открыть **Slirql.app**, затем откройте *Системные настройки → Конфиденциальность и безопасность* и нажмите **«Всё равно открыть»**, **либо**
+> 2. Выполните в Терминале после переноса в «Программы»:
+>    ```bash
+>    xattr -cr /Applications/Slirql.app
+>    ```
+> Также при первом запуске приложение запросит разрешение в *Системных настройках → Конфиденциальность и безопасность → Универсальный доступ* (Accessibility).
 
 ### Сборка из исходников
 

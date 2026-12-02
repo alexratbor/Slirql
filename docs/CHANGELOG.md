@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1] - 2026-12-02
+### Fixed
+- Fixed hidden menu bar items occasionally dropping out of `normalHidden` / `rareHidden` during `ZoneManager.reconcile` when an app's status item did not respond or appear in time during an AX scan (`ZoneManager.swift`).
+- Increased `AXExtrasMenuBar` messaging timeout from `0.4s` to `0.6s` (`AXScanner.swift`).
+### Documentation
+- Added Gatekeeper first-launch instructions (`Open Anyway` / `xattr -cr`) to `README.md` and `README.ru.md`.
+
 ## [0.2.0] - 2026-12-02
 ### Added
 - Added **Icon Color** submenu (`System (Monochrome)` and `Signature Canary`) with miniature bird-track swatches in the context menu (`AppDelegate.swift`, `StatusIcon.swift`, `ZoneStore`).

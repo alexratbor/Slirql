@@ -50,10 +50,10 @@ final class ZoneManagerTests: XCTestCase {
         XCTAssertEqual(manager.normalHidden, ["com.example.hidden"])
     }
 
-    func testReconcileWithEmptyMiddleZoneDoesNotMergeZones() {
+    func testReconcilePreservesUnscannedHiddenItemsWhenMissingFromScan() {
         var manager = ZoneManager(
-            normalHidden: ["com.example.old"],
-            rareHidden: []
+            normalHidden: ["com.example.oldNormal"],
+            rareHidden: ["com.example.oldDeep"]
         )
         let items = [
             MenuBarItem(bundleID: "com.example.deep1", x: 100),
@@ -69,8 +69,31 @@ final class ZoneManagerTests: XCTestCase {
         )
 
         XCTAssertTrue(valid)
-        XCTAssertTrue(manager.normalHidden.isEmpty)
-        XCTAssertEqual(manager.rareHidden, ["com.example.deep1", "com.example.deep2"])
+        XCTAssertEqual(manager.normalHidden, ["com.example.oldNormal"])
+        XCTAssertEqual(manager.rareHidden, ["com.example.oldDeep", "com.example.deep1", "com.example.deep2"])
+    }
+
+    func testReconcileMovesItemWhenObservedInAnotherZone() {
+        var manager = ZoneManager(
+            normalHidden: ["com.example.movingToDeep"],
+            rareHidden: ["com.example.movingToNormal", "com.example.movingToAlways"]
+        )
+        let items = [
+            MenuBarItem(bundleID: "com.example.movingToDeep", x: 120),
+            MenuBarItem(bundleID: "com.example.movingToNormal", x: 300),
+            MenuBarItem(bundleID: "com.example.movingToAlways", x: 500)
+        ]
+
+        let valid = manager.reconcile(
+            items: items,
+            primaryChevronX: 400,
+            secondaryChevronX: 200,
+            isDeepOpen: true
+        )
+
+        XCTAssertTrue(valid)
+        XCTAssertEqual(manager.normalHidden, ["com.example.movingToNormal"])
+        XCTAssertEqual(manager.rareHidden, ["com.example.movingToDeep"])
     }
 
     func testReconcilePrimaryOnlyClearsNormalWhenMovedToAlwaysVisible() {

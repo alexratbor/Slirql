@@ -56,8 +56,9 @@ public struct ZoneManager: Equatable, Sendable {
 
         guard secondaryChevronX < primaryChevronX else {
             // Fallback when chevrons are inverted: keep Zone 1 left of primary, preserve non-overlapping Zone 2.
-            normalHidden = Set(items.filter { $0.x < primaryChevronX }.map(\.bundleID))
-                .subtracting(visibleAlways)
+            let leftOfPrimary = Set(items.filter { $0.x < primaryChevronX }.map(\.bundleID))
+            normalHidden.subtract(visibleAlways)
+            normalHidden.formUnion(leftOfPrimary.subtracting(visibleAlways))
             rareHidden.subtract(visibleAlways)
             rareHidden.subtract(normalHidden)
             return false
@@ -74,21 +75,20 @@ public struct ZoneManager: Equatable, Sendable {
                 .map(\.bundleID)
         )
 
-        normalHidden = between.subtracting(visibleAlways)
+        // Preserve previously hidden items that did not appear in this AX scan
+        // (e.g. off-screen behind the notch, relaunching, or slow to respond),
+        // removing only items explicitly observed in another zone.
+        normalHidden.subtract(visibleAlways)
+        normalHidden.subtract(leftOfSecondary)
+        normalHidden.formUnion(between.subtracting(visibleAlways))
 
-        if isDeepOpen {
-            rareHidden = leftOfSecondary
+        rareHidden.subtract(visibleAlways)
+        rareHidden.subtract(normalHidden)
+        rareHidden.formUnion(
+            leftOfSecondary
                 .subtracting(visibleAlways)
                 .subtracting(normalHidden)
-        } else {
-            rareHidden.subtract(visibleAlways)
-            rareHidden.subtract(normalHidden)
-            rareHidden.formUnion(
-                leftOfSecondary
-                    .subtracting(visibleAlways)
-                    .subtracting(normalHidden)
-            )
-        }
+        )
 
         return true
     }

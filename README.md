@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/macOS-27.0%2B%20(Golden%20Gate)-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 27.0+" />
     <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-blue?style=flat-square" alt="Apple Silicon" />
     <img src="https://img.shields.io/badge/Swift-5.9%2B%20%7C%20AppKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift & AppKit" />
-    <img src="https://img.shields.io/badge/Version-0.2.0-FFCC00?style=flat-square" alt="Version 0.2.0" />
+    <img src="https://img.shields.io/badge/Version-0.2.1-FFCC00?style=flat-square" alt="Version 0.2.1" />
     <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   </p>
 </div>
@@ -76,7 +76,14 @@ Slirql splits your menu bar into three zones using two bird-footprint toggles (*
 
 Download the latest **`Slirql-x.x.x.dmg`** from the [**Releases**](https://github.com/alexratbor/Slirql/releases/latest) page, open the disk image, and drag **Slirql.app** into **Applications**.
 
-> On first launch, macOS may prompt you to grant permission in *System Settings → Privacy & Security → Accessibility*.
+> **First launch & Gatekeeper notice:**  
+> Because this open-source build is signed locally (without a paid Apple Developer ID / notarization), macOS Gatekeeper may block the first launch with an *"Apple cannot verify..."* warning. To allow it:
+> 1. Try opening **Slirql.app**, then go to *System Settings → Privacy & Security* and click **Open Anyway**, **or**
+> 2. Run in Terminal after copying to Applications:
+>    ```bash
+>    xattr -cr /Applications/Slirql.app
+>    ```
+> On first launch, macOS will also prompt you to grant permission in *System Settings → Privacy & Security → Accessibility*.
 
 ### Build from Source
 

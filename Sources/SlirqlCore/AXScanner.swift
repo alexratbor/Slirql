@@ -102,7 +102,7 @@ public enum AXScanner {
     }
 
     private static func itemXs(pid: pid_t) -> [CGFloat] {
-        guard let bar = AXAttributes.extrasMenuBar(pid: pid, timeout: 0.4) else { return [] }
+        guard let bar = AXAttributes.extrasMenuBar(pid: pid, timeout: 0.6) else { return [] }
         return AXAttributes.elements(bar, "AXChildren").compactMap {
             AXAttributes.point($0, "AXPosition")?.x
         }
