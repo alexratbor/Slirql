@@ -115,8 +115,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: - Icons & Tooltips
 
     private func updateIcons() {
+        let colorStyle = store.iconColorStyle
         primaryChevron.button?.image = StatusIcon.chevron(
             isOpen: isPrimaryOpen,
+            colorStyle: colorStyle,
             accessibilityDescription: "Toggle hidden icons"
         )
         primaryChevron.button?.toolTip = isPrimaryOpen
@@ -128,6 +130,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             secondaryChevron.button?.image = StatusIcon.chevron(
                 isOpen: isDeepOpen,
                 isSecondary: true,
+                colorStyle: colorStyle,
                 accessibilityDescription: "Toggle deep hidden icons"
             )
             secondaryChevron.button?.toolTip = isDeepOpen
@@ -418,6 +421,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         autoHeader.submenu = autoSub
         menu.addItem(autoHeader)
 
+        let colorHeader = NSMenuItem(title: "Icon Color", action: nil, keyEquivalent: "")
+        colorHeader.image = StatusIcon.menuSwatch(for: store.iconColorStyle)
+        let colorSub = NSMenu()
+        for style in IconColorStyle.allCases {
+            let item = NSMenuItem(
+                title: Self.iconColorTitle(style: style),
+                action: #selector(selectIconColor(_:)),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.representedObject = style.rawValue
+            item.image = StatusIcon.menuSwatch(for: style)
+            item.state = (style == store.iconColorStyle) ? .on : .off
+            colorSub.addItem(item)
+        }
+        colorHeader.submenu = colorSub
+        menu.addItem(colorHeader)
+
         menu.addItem(.separator())
 
         let loginItem = NSMenuItem(
@@ -487,9 +508,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         appLog.info("Zones reset; all icons shown")
     }
 
+    private static func iconColorTitle(style: IconColorStyle) -> String {
+        switch style {
+        case .system: return "System (Monochrome)"
+        case .canary: return "Signature Canary"
+        }
+    }
+
     @objc private func selectAutoHide(_ sender: NSMenuItem) {
         store.autoHideSeconds = sender.tag
         if isPrimaryOpen { armAutoHideTimer() }
+    }
+
+    @objc private func selectIconColor(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String,
+              let style = IconColorStyle(rawValue: raw) else { return }
+        store.iconColorStyle = style
+        updateIcons()
+        appLog.info("Icon color style changed to \(style.rawValue, privacy: .public)")
     }
 
     @objc private func toggleLoginItem() {

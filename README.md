@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/macOS-27.0%2B%20(Golden%20Gate)-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 27.0+" />
     <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-blue?style=flat-square" alt="Apple Silicon" />
     <img src="https://img.shields.io/badge/Swift-5.9%2B%20%7C%20AppKit-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift & AppKit" />
-    <img src="https://img.shields.io/badge/Version-0.1.4-FFCC00?style=flat-square" alt="Version 0.1.4" />
+    <img src="https://img.shields.io/badge/Version-0.2.0-FFCC00?style=flat-square" alt="Version 0.2.0" />
     <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   </p>
 </div>
@@ -89,7 +89,8 @@ cd Slirql
 - **Левый клик по второй лапке** (появляется при открытом 1-м уровне) — открыть/скрыть значки 2-го уровня.
 - **`⌘` + перетаскивание** — распределите любые иконки между зонами **Always Visible**, **Hidden (Tier 1)** и **Deep Hidden (Tier 2)**.
 - **Правый клик по любой лапке** открывает меню настроек:
-  - **Auto-Hide Delay** (`Never`, `3s`, `5s`, `10s`, `15s`, `30s`)
+  - **Auto-Hide** (`Never`, `3s`, `5s`, `10s`, `15s`, `30s`)
+  - **Icon Color** — выбор цвета пиктограммы: `System (Monochrome)` (системный адаптивный) или `Signature Canary` (фирменный канареечный градиент)
   - **Launch at Login** (`SMAppService`)
   - **Reset Zones (Show All)** — мгновенно показать все скрытые значки
   - **About Slirql** и **Quit**

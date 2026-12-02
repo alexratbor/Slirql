@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.0] - 2026-12-02
+### Added
+- Added **Icon Color** submenu (`System (Monochrome)` and `Signature Canary`) with miniature bird-track swatches in the context menu (`AppDelegate.swift`, `StatusIcon.swift`, `ZoneStore`).
+
 ## [0.1.4] - 2026-12-02
 ### Changed
 - Shortened side toes on the bird footprint glyph (`StatusIcon.swift`) so the middle toe extends clearly further forward, matching the reference proportions.

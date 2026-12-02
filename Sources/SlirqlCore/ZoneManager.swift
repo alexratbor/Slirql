@@ -100,6 +100,12 @@ public struct ZoneManager: Equatable, Sendable {
     }
 }
 
+/// Visual color style for the menu bar bird-track icons.
+public enum IconColorStyle: String, CaseIterable {
+    case system
+    case canary
+}
+
 /// Persists `ZoneManager` state and user preferences in `UserDefaults`.
 public final class ZoneStore {
     private enum Keys {
@@ -107,6 +113,7 @@ public final class ZoneStore {
         static let rareHidden = "rareHiddenIDs"
         static let removedExtras = "removedMenuExtraIDs"
         static let autoHideSeconds = "autoHideSeconds"
+        static let iconColorStyle = "iconColorStyle"
     }
 
     private let defaults: UserDefaults
@@ -139,5 +146,16 @@ public final class ZoneStore {
     public var autoHideSeconds: Int {
         get { defaults.integer(forKey: Keys.autoHideSeconds) }
         set { defaults.set(newValue, forKey: Keys.autoHideSeconds) }
+    }
+
+    public var iconColorStyle: IconColorStyle {
+        get {
+            guard let raw = defaults.string(forKey: Keys.iconColorStyle),
+                  let style = IconColorStyle(rawValue: raw) else {
+                return .system
+            }
+            return style
+        }
+        set { defaults.set(newValue.rawValue, forKey: Keys.iconColorStyle) }
     }
 }
