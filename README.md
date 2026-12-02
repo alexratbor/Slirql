@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/logo.png" alt="Slirql Logo" width="128" height="128" />
   <h1>Slirql</h1>
-  <p><strong>Lightweight, fast, two-tier menu bar icon hider for macOS 27+ (Golden Gate).</strong></p>
+  <p><strong>Lightweight, fast, two-tier menu bar icon manager for macOS 27+ (Golden Gate).</strong></p>
 
   <p>
     🇺🇸 English | <a href="README.ru.md">🇷🇺 Русский</a>
